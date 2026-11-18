@@ -40,7 +40,7 @@ wire[`DATA_WIDTH-1:0] ram_data_o;
 wire                    ctrl_flush_jump_o;
 wire[`ADDR_WIDTH-1:0]   ctrl_new_pc_o;
 wire[5:0]               ctrl_stall_o;
-wire[`DATA_WIDTH-1:0]   ram_data_o;
+//wire[`DATA_WIDTH-1:0]   ram_data_o; //與line 36 重複，已註解掉
 
 pipe_ctrl ctrl0(
     .rst_i(rst_i),

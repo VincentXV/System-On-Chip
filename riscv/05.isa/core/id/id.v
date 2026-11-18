@@ -111,6 +111,9 @@ module id(
     end
     
     always @(*) begin
+        reg_waddr_o = 5'b0;   
+        op1_o_final    = 32'b0;
+        op2_o_final    = 32'b0;
         if (rst_i) begin
             inst_o = `NOP;
             reg1_raddr_o = `ZERO_REG;
@@ -121,7 +124,8 @@ module id(
             reg_waddr_o = `ZERO_REG;
             op1_o_final = `ZERO;
             op2_o_final = `ZERO;
-        end else begin
+        end 
+        else begin
             case (opcode)
                 `INST_TYPE_I:begin
                     inst_o = inst_i;

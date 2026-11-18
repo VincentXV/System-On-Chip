@@ -23,8 +23,9 @@ PROG_S = $(wildcard ./test_src/*.S)
 all: vhdl
 
 obj_dir/V${TOP}.mk: ${V_SRC} ${TESTBENCH_SRC} 
-	verilator --cc --trace -Wall --exe --build ${TESTBENCH_SRC} ${INC} ${V_SRC} --trace
-	
+	verilator --cc --trace --exe --build ${TESTBENCH_SRC} ${INC} ${V_SRC} --trace
+# verilator --cc --trace -Wall --exe --build ${TESTBENCH_SRC} ${INC} ${V_SRC} --trace
+
 obj_dir/V${TOP}.exe : obj_dir/V${TOP}.mk
 	$(MAKE) -C obj_dir -f V$(TOP).mk
 
